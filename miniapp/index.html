@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+  <title>Кабинет менеджера — Кубик и Фишка</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header>
+    <p class="badge">Демонстрация без платёжного провайдера</p>
+    <h1>Финансовый кабинет</h1>
+    <p class="sub">Заказы магазина «Кубик и Фишка». Сводка меняется только после подтверждённого платежа или возврата.</p>
+  </header>
+  <nav>
+    <button data-tab="orders" class="active">Заказы</button>
+    <button data-tab="stock">Склад</button>
+    <button data-tab="ops">Журнал</button>
+    <button data-tab="expense">Расход</button>
+    <button data-tab="summary">Сводка</button>
+  </nav>
+  <p id="error" class="error" hidden></p>
+  <section id="tab-orders">
+    <div id="orders"></div>
+    <article id="order-card" hidden></article>
+  </section>
+  <section id="tab-stock" hidden>
+    <button type="button" id="stock-refresh">Обновить</button>
+    <div id="stock"></div>
+    <h3>Поступление товара</h3>
+    <form id="receipt-form">
+      <label>Товар <select id="rcv-product" required></select></label>
+      <label>Количество <input id="rcv-qty" type="number" min="1" step="1" required /></label>
+      <button type="submit">Принять на склад</button>
+    </form>
+    <h3>Активные резервы</h3><div id="reservations"></div>
+    <h3>Возвраты и проблемные платежи</h3><div id="refunds"></div>
+    <h3>Журнал движений</h3><div id="stock-log"></div>
+  </section>
+  <section id="tab-ops" hidden>
+    <div class="period">
+      <label>С <input type="date" id="ops-from" /></label>
+      <label>По <input type="date" id="ops-to" /></label>
+      <button type="button" id="ops-apply">Показать</button>
+    </div>
+    <div id="ops"></div>
+  </section>
+  <section id="tab-expense" hidden>
+    <form id="expense-form">
+      <label>Категория
+        <select id="exp-cat" required>
+          <option value="delivery">Доставка</option>
+          <option value="ads">Реклама</option>
+          <option value="packaging">Упаковка</option>
+          <option value="other">Прочее</option>
+        </select>
+      </label>
+      <label>Сумма, ₽ (только плюс)
+        <input id="exp-amount" type="text" inputmode="decimal" placeholder="100" required />
+      </label>
+      <label>Дата
+        <input id="exp-date" type="date" required />
+      </label>
+      <label>Описание
+        <input id="exp-desc" type="text" maxlength="200" placeholder="Курьер по заказу" required />
+      </label>
+      <button type="submit">Записать расход</button>
+    </form>
+    <p class="hint">Закупочную стоимость товаров сюда не пишите — она уже в составе заказа. Отмена расхода оставит запись в журнале.</p>
+  </section>
+  <section id="tab-summary" hidden>
+    <div class="period">
+      <label>С <input type="date" id="sum-from" /></label>
+      <label>По <input type="date" id="sum-to" /></label>
+      <button type="button" id="sum-apply">Пересчитать</button>
+    </div>
+    <div id="summary"></div>
+  </section>
+  <script src="/static/app.js"></script>
+</body>
+</html>
